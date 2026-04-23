@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream text-ink font-sans;
+  }
+
+  h1, h2, h3, h4, h5 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  .btn-gold {
+    @apply bg-gold text-charcoal font-sans font-semibold tracking-widest text-xs uppercase px-8 py-3.5
+           transition-all duration-300 hover:bg-gold-light hover:shadow-lg active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply border border-gold text-gold font-sans font-semibold tracking-widest text-xs uppercase px-8 py-3.5
+           transition-all duration-300 hover:bg-gold hover:text-charcoal active:scale-95;
+  }
+
+  .btn-whatsapp {
+    @apply bg-[#25D366] text-white font-sans font-semibold tracking-wide text-sm uppercase px-8 py-4
+           transition-all duration-300 hover:bg-[#20BD5C] hover:shadow-lg active:scale-95 flex items-center justify-center gap-3;
+  }
+
+  .nav-link {
+    @apply text-white/80 hover:text-gold font-sans text-xs tracking-widest uppercase transition-colors duration-200;
+  }
+
+  .gold-underline {
+    @apply relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-gold
+           after:transition-all after:duration-300 hover:after:w-full;
+  }
+
+  .product-card {
+    @apply bg-white relative overflow-hidden transition-all duration-300 hover:shadow-xl;
+  }
+
+  .section-title {
+    @apply font-serif text-3xl md:text-4xl text-ink tracking-wide;
+  }
+
+  .label-gold {
+    @apply text-gold text-xs tracking-ultra uppercase font-sans font-medium;
+  }
+
+  .tag {
+    @apply text-xs tracking-widest uppercase font-sans text-muted;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F9F6F1;
+}
+::-webkit-scrollbar-thumb {
+  background: #C9A84C;
+  border-radius: 3px;
+}
+
+/* Smooth image hover */
+.img-hover-zoom img {
+  transition: transform 0.5s ease;
+}
+.img-hover-zoom:hover img {
+  transform: scale(1.05);
+}
+
+/* Admin table */
+.admin-table th {
+  @apply text-xs font-semibold uppercase tracking-widest text-muted py-3 px-4 text-left border-b border-gray-100;
+}
+.admin-table td {
+  @apply py-3 px-4 border-b border-gray-50 text-sm text-ink;
+}
+.admin-table tr:hover td {
+  @apply bg-gray-50;
+}
+
+/* Mobile drawer overlay */
+.drawer-overlay {
+  @apply fixed inset-0 bg-black/60 z-40 transition-opacity duration-300;
+}
+
+/* Page transition */
+.page-enter {
+  animation: fadeIn 0.3s ease-out;
+}
